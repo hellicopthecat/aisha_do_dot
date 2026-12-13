@@ -25,6 +25,7 @@ func (s *RoutineService) CreateRoutineService(ctx context.Context, createRoutine
 
 	routineAccessId := uuid.New()
 	createAccessDto.Id = routineAccessId
+	createAccessDto.Routine_Id = routineId
 
 	err = s.accessRepo.CreateRoutineAccessRepoWithTx(ctx, tx, *createAccessDto)
 	if err != nil {

@@ -260,5 +260,15 @@ func (h AuthHandler) GoogleLoginResponseHandler(e *echo.Context) error {
 
 	setCookies(*at, *rt, e)
 
+	csrfToken := uuid.New()
+	e.SetCookie(&http.Cookie{
+		Name:     "_csrf",
+		Value:    csrfToken.String(),
+		Path:     "/",
+		HttpOnly: true,
+		Secure:   false, // 배포시 true
+		SameSite: http.SameSiteLaxMode,
+	})
+
 	return e.Redirect(http.StatusFound, "http://localhost:3000")
 }

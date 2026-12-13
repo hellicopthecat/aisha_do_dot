@@ -10,7 +10,7 @@ import (
 )
 
 func (r *RoutineAccessRepo) CreateRoutineAccessRepo(ctx context.Context, dto dtos.CreateRoutineAccessDto) error {
-	file, err := os.ReadFile("db/ddls/routine_access/createRoutineAccess.sql")
+	file, err := os.ReadFile("db/ddls/routines_access/createRoutineAccess.sql")
 	if err != nil {
 		return err
 	}
@@ -43,7 +43,7 @@ func (r *RoutineAccessRepo) CreateRoutineAccessRepo(ctx context.Context, dto dto
 }
 
 func (r *RoutineAccessRepo) CreateRoutineAccessRepoWithTx(ctx context.Context, tx *sql.Tx, dto dtos.CreateRoutineAccessDto) error {
-	file, err := os.ReadFile("db/ddls/routine_access/createRoutineAccess.sql")
+	file, err := os.ReadFile("db/ddls/routines_access/createRoutineAccess.sql")
 	if err != nil {
 		return err
 	}
