@@ -90,3 +90,8 @@ func EchoJwtConfig() echojwt.Config {
 		SigningKey: accessSecretKey(),
 	}
 }
+
+func ExportClaims(e *echo.Context) (*AccessClaims, error) {
+	uu, _ := echo.ContextGet[*jwt.Token](e, "user")
+	return ParseAccessToken(uu.Raw)
+}

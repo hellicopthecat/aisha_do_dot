@@ -34,6 +34,7 @@ func (h *RoutineModule) RoutineGroupApi(e *echo.Echo) {
 	routineGroup := e.Group("/routine")
 	config := aishaJwt.EchoJwtConfig()
 
+	routineGroup.GET("", h.routineHandler.FindMyRoutineByUserIdHandler, echojwt.WithConfig(config))
 	routineGroup.POST("", h.routineHandler.CreateRoutineHandler, echojwt.WithConfig(config))
 
 }
