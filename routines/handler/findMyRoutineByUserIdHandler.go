@@ -10,7 +10,13 @@ import (
 func (h RoutineHandler) FindMyRoutineByUserIdHandler(e *echo.Context) error {
 	ctx := e.Request().Context()
 
-	claim, _ := jwt.ExportClaims(e)
+	claim, err := jwt.ExportClaims(e)
+	if err != nil {
+		return e.JSON(http.StatusUnauthorized, map[string]string{
+			"status":  "FAILED",
+			"message": "로그인 하세요.",
+		})
+	}
 
 	routines, err := h.routineService.FindMyRoutineByUserIdService(ctx, claim.Id)
 

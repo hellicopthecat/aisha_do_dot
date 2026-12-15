@@ -36,5 +36,5 @@ func (h *RoutineModule) RoutineGroupApi(e *echo.Echo) {
 
 	routineGroup.GET("", h.routineHandler.FindMyRoutineByUserIdHandler, echojwt.WithConfig(config))
 	routineGroup.POST("", h.routineHandler.CreateRoutineHandler, echojwt.WithConfig(config))
-
+	routineGroup.GET("/:id", h.routineHandler.FindRoutineByIdHandler, echojwt.WithConfig(config))
 }

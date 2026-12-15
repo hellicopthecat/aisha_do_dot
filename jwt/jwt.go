@@ -92,6 +92,9 @@ func EchoJwtConfig() echojwt.Config {
 }
 
 func ExportClaims(e *echo.Context) (*AccessClaims, error) {
-	uu, _ := echo.ContextGet[*jwt.Token](e, "user")
+	uu, err := echo.ContextGet[*jwt.Token](e, "user")
+	if err != nil {
+		return nil, err
+	}
 	return ParseAccessToken(uu.Raw)
 }
