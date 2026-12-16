@@ -3,22 +3,20 @@ package handler
 import (
 	"net/http"
 
-	"github.com/hellicopthecat/aisha_do_dot/jwt"
+	"github.com/hellicopthecat/aisha_do_dot/commons/err"
 	"github.com/labstack/echo/v5"
 )
 
 func (h RoutineHandler) FindMyRoutineByUserIdHandler(e *echo.Context) error {
 	ctx := e.Request().Context()
 
-	claim, err := jwt.ExportClaims(e)
-	if err != nil {
-		return e.JSON(http.StatusUnauthorized, map[string]string{
-			"status":  "FAILED",
-			"message": "로그인 하세요.",
-		})
+	claims, ok, err := err.RequireClaims(e)
+
+	if !ok {
+		return err
 	}
 
-	routines, err := h.routineService.FindMyRoutineByUserIdService(ctx, claim.Id)
+	routines, err := h.routineService.FindMyRoutineByUserIdService(ctx, claims.Id)
 
 	if err != nil {
 		return e.JSON(http.StatusInternalServerError, map[string]string{

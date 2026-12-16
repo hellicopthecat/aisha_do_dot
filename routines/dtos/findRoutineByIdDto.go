@@ -8,19 +8,19 @@ import (
 )
 
 type FindRoutineByIdDto struct {
-	Id                 uuid.UUID      //id
-	Created_At         time.Time      //created_at
-	Updated_At         time.Time      //updated_at
-	Created_By         string         //created_by
-	Updated_By         string         //updated_by
-	Routine_Title      string         //routine_title
-	Routine_Desc       *string        //routine_desc
-	Priority_One_Depth *int           //priority_one_depth
-	Category           enums.OneDepth //category
-	User_Id            uuid.UUID      //user_id
-	User_Email         string
-	User_Name          string
-	Access_User        []FindRoutineByIdAccessDto
+	Id                 uuid.UUID                  `json:"id"`                 //id
+	Created_At         time.Time                  `json:"created_at"`         //created_at
+	Updated_At         time.Time                  `json:"updated_at"`         //updated_at
+	Created_By         string                     `json:"created_by"`         //created_by
+	Updated_By         string                     `json:"updated_by"`         //updated_by
+	Routine_Title      string                     `json:"routine_title"`      //routine_title
+	Routine_Desc       *string                    `json:"routine_desc"`       //routine_desc
+	Priority_One_Depth *int                       `json:"priority_one_depth"` //priority_one_depth
+	Category           enums.OneDepth             `json:"category"`           //category
+	User_Id            uuid.UUID                  `json:"user_id"`            //user_id
+	User_Email         string                     `json:"user_email"`
+	User_Name          string                     `json:"user_name"`
+	Access_User        []FindRoutineByIdAccessDto `json:"access_user"`
 }
 
 type FindRoutineByIdAccessDto struct {
