@@ -12,4 +12,5 @@ SELECT
 FROM
   routines r
 WHERE
-  r.user_id = $1;
+  r.user_id = $1
+ORDER BY r.priority_one_depth ASC;
